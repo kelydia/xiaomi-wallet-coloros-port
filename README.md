@@ -1,5 +1,18 @@
 # 小米卡包（小米钱包 NFC）移植到 ColorOS 15 移植包 —— 完整经验与兼容层
 
+> ⚠️ **克隆须知（本仓库的 APK 使用 Git LFS 管理，必须装 LFS 才能拉到真实文件）**
+>
+> APK 体积大（如 `app/MiPayWallet_*.apk` 99.6MB），已用 Git LFS 存储。**不装 Git LFS 直接 clone，`apk/` 与 `app/` 里的 `.apk` 只会得到几 KB 的指针文件，装不了。** 正确做法：
+>
+> ```bash
+> git lfs install           # 一次性，装好本机 git-lfs 钩子
+> git clone https://github.com/kelydia/xiaomi-wallet-coloros-port.git
+> # 若已经 clone 过（忘了装 lfs），进入仓库补拉：
+> git lfs pull
+> ```
+>
+> 验证是否拉全：`git lfs ls-files` 每个文件前面是 `*`（已拉取）而非 `-`（未拉取）；或直接看 `apk/*.apk` 文件大小是否几十 MB。
+
 > 在「小米 vendor + ColorOS system」混合移植 ROM 上，把小米钱包的**交通卡 / 门禁卡 / 双击电源键唤起刷卡**整套 NFC 卡包能力跑通，并沉淀为一个可复用的 Xposed 兼容层模块。
 >
 > 目标机型参考：**Redmi Note 12 Turbo（`marble` / PHK110）**，ColorOS 15 移植包（Android 15 / SDK 35），root = SukiSU / KernelSU(LKM)，LSPosed 2.2.1(`7930`)，NXP SN100 NFC + eSE。
