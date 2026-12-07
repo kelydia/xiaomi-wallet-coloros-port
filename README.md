@@ -100,7 +100,7 @@ xiaomi-wallet-coloros-port/
 │   ├── 04_门禁刷卡攻坚.md        ← 成果②③：路由逆向 + power hook（重点）
 │   ├── 05_踩坑与工具速查.md       ← LSPosed/erofs/adb/构建/reboot 全部教训
 │   ├── 06_交接流程与验证清单.md   ← 装/回退/验证步骤
-│   └── 07_新设备部署教程.md       ← ★从零部署：交互文件清单 + 分步教程 + 失败处理
+│   └── 07_新手机安装使用教程(用户版).md  ← ★普通用户点按安装（不用电脑/adb）+ 分步教程 + 常见问题
 ├── src/
 │   ├── cn/syhx/tsmcompat/*.java  ← 兼容层源码（jadx 反编译整理，16 个类）
 │   ├── cn/syhx/walletcompat/     ← BootstrapState
