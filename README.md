@@ -15,7 +15,9 @@
 
 > 在「小米 vendor + ColorOS system」混合移植 ROM 上，把小米钱包的**交通卡 / 门禁卡 / 双击电源键唤起刷卡**整套 NFC 卡包能力跑通，并沉淀为一个可复用的 Xposed 兼容层模块。
 >
-> 目标机型参考：**Redmi Note 12 Turbo（`marble` / PHK110）**，ColorOS 15 移植包（Android 15 / SDK 35），root = SukiSU / KernelSU(LKM)，LSPosed 2.2.1(`7930`)，NXP SN100 NFC + eSE。
+> **兼容层模块名称：`小米钱包ColorOS移植适配`（专为 ColorOS 15 设计）** —— 模块描述："作者：kelydia。让小米钱包（交通卡/门禁卡/双击电源刷卡）在 ColorOS 15 上正常工作的兼容层：账号可见性、eSE 通道、双击电源唤起刷卡页、NFC 卡模拟路由修复。"
+>
+> 目标机型参考：**Redmi Note 12 Turbo（`marble` / PHK110）**，**ColorOS 15** 移植包（Android 15 / SDK 35），root = SukiSU / KernelSU(LKM)，LSPosed 2.2.1(`7930`)，NXP SN100 NFC + eSE。
 
 ---
 
@@ -136,6 +138,19 @@ xiaomi-wallet-coloros-port/
 完整图文步骤与常见疑问见 **[docs/07_新手机安装使用教程(用户版).md](docs/07_新手机安装使用教程(用户版).md)**。
 
 > 常见疑问速答：① 3 个小米 App **无需**固化成系统应用，普通安装即可；② 只刷卡不用重启，**改过配置**才需重启后复测一次；③ 墓碑模块 noactive 与钱包不冲突，可正常开启。
+
+### 📌 关于兼容层模块的名称与描述（说明：**专为 ColorOS 15**）
+
+在 LSPosed 管理器「模块」页，本兼容层显示为：
+
+| 项 | 内容 |
+|---|---|
+| **模块名称** | 小米钱包ColorOS移植适配 |
+| **模块描述** | 作者：kelydia。让小米钱包（交通卡/门禁卡/双击电源刷卡）在 **ColorOS 15** 上正常工作的兼容层：账号可见性、eSE 通道、双击电源唤起刷卡页、NFC 卡模拟路由修复。 |
+
+> ⚠️ **适用范围：本模块专为 ColorOS 15（Android 15 / SDK 35）的移植包设计。** 它 hook 的是 ColorOS 15 私有类（`OplusWalletController`、`com.oplus.nfc.feature.NfcFeatureManager`、`VendorNfcService`/`NxpNfcService` 等）。**在其它 ColorOS 版本（如 ColorOS 14/16）或非 ColorOS 系统（原生 MIUI/HyperOS/AOSP）上不保证生效**，class 名或方法签名变化会导致 hook 失效，需按对应版本重新适配。
+>
+> 名称/描述定义在模块 APK 的 `AndroidManifest.xml`：`android:label` 与 `meta-data xposeddescription`，源码见 [`src/AndroidManifest.xml`](src/AndroidManifest.xml)。
 
 ---
 
