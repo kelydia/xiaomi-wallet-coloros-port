@@ -86,7 +86,8 @@ xiaomi-wallet-coloros-port/
 │   ├── 03_双击电源键.md          ← 成果①：OplusWalletController hook
 │   ├── 04_门禁刷卡攻坚.md        ← 成果②③：路由逆向 + power hook（重点）
 │   ├── 05_踩坑与工具速查.md       ← LSPosed/erofs/adb/构建/reboot 全部教训
-│   └── 06_交接流程与验证清单.md   ← 装/回退/验证步骤
+│   ├── 06_交接流程与验证清单.md   ← 装/回退/验证步骤
+│   └── 07_新设备部署教程.md       ← ★从零部署：交互文件清单 + 分步教程 + 失败处理
 ├── src/
 │   ├── cn/syhx/tsmcompat/*.java  ← 兼容层源码（jadx 反编译整理，16 个类）
 │   ├── cn/syhx/walletcompat/     ← BootstrapState
@@ -100,6 +101,14 @@ xiaomi-wallet-coloros-port/
 │   ├── compat_A1-A2_only.apk     ← 成果⓪+①+②（对外刷卡，SAK 仍 0x20）
 │   ├── compat_full_A1-A2-A3.apk  ← 成果⓪+①+②+③【推荐/完整】
 │   └── pinhelper_xiaomiaccount_shortcut.apk  ← 小米账号桌面图标（可选）
+├── app/                          ← 新设备部署所需的小米 App（官方签名）
+│   ├── MIUIXiaomiAccount.apk                        com.xiaomi.account
+│   ├── MITSMClient_26.10.09.4.f.apk                 com.miui.tsmclient
+│   └── MiPayWallet_6.114.0.5756.2747.apk            com.mipay.wallet
+├── scripts/
+│   ├── deploy.sh                 ← 新设备一键部署脚本（电脑侧 bash 运行）
+│   ├── build/                    ← 生成/修补 smali 的脚本
+│   └── device/                   ← 设备侧安装/抓日志/验路由脚本
 └── evidence/
     └── swipe_capture_*.txt       ← 成功刷卡时的完整 logcat 留档
 ```
