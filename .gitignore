@@ -1,0 +1,10 @@
+# 说明：本项目里 apk/ 目录的二进制是交付物，保留；忽略临时构建产物
+*.unsigned.apk
+*.idsig
+*.dex
+*.pyc
+__pycache__/
+build/
+/tmp/
+.DS_Store
+Thumbs.db

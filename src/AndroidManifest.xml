@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="34" android:compileSdkVersionCodename="14" package="cn.syhx.lunariswalletcompat" platformBuildVersionCode="34" platformBuildVersionName="14">
+    <application android:allowBackup="false" android:label="Lunaris AOSP 钱包适配 · 烁云辉霞">
+        <meta-data android:name="xposedmodule" android:value="true"/>
+        <meta-data android:name="xposedminversion" android:value="82"/>
+        <meta-data android:name="xposeddescription" android:value="作者：烁云辉霞。Lunaris AOSP 的小米智能卡兼容适配。"/>
+        <meta-data android:name="xposedscope" android:resource="@array/xposed_scope"/>
+        <activity android:excludeFromRecents="true" android:exported="true" android:name="cn.syhx.tsmcompat.ConsentActivity" android:theme="@android:style/Theme.DeviceDefault.DayNight"/>
+    </application>
+</manifest>
